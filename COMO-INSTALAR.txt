@@ -6,6 +6,8 @@ O que você precisa
 - Um computador que vai ficar ligado durante as sessões (o "servidor").
 - Esse computador ligado ao mesmo roteador/Wi-Fi dos tablets e do telão.
 - Internet só na hora de instalar (depois funciona sem internet na rede local).
+- IMPORTANTE: extraia o arquivo .zip antes de tudo (botão direito > "Extrair tudo").
+  Não rode o instalador de dentro do WinRAR ou do .zip, porque ele não encontra os outros arquivos.
 - Copie esta pasta inteira (descompactada) para o servidor, por exemplo em C:\plenario
   ou /opt/plenario.
 

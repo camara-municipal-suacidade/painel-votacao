@@ -1,9 +1,10 @@
-# Instalador do Plenário digital para Windows 10/11.
+# Instalador do Plenario digital para Windows 10/11.
 # Requer o Docker Desktop instalado e aberto.
-$ErrorActionPreference = 'Stop'
-Set-Location (Join-Path $PSScriptRoot '..')
-
+$ErrorActionPreference = 'Continue'   # comandos do docker escrevem progresso no stderr
 function Pausar { Read-Host 'Pressione ENTER para fechar' | Out-Null }
+# Mantem a janela aberta se acontecer qualquer erro, para a mensagem poder ser lida.
+trap { Write-Host ''; Write-Host "ERRO: $_" -ForegroundColor Red; Write-Host 'Tire um print desta tela e envie para o suporte.'; Pausar; exit 1 }
+Set-Location (Join-Path $PSScriptRoot '..')
 
 Write-Host '==> Verificando o Docker Desktop...'
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
@@ -41,7 +42,7 @@ Write-Host '==> Montando e iniciando o sistema (a primeira vez leva alguns minut
 docker compose up -d --build
 if ($LASTEXITCODE -ne 0) { Write-Host 'Falha ao iniciar. Veja a mensagem acima.' -ForegroundColor Red; Pausar; exit 1 }
 
-# Libera a porta 80 no firewall para tablets e telão da rede local
+# Libera a porta 80 no firewall para tablets e telao da rede local
 try { New-NetFirewallRule -DisplayName 'Plenario digital' -Direction Inbound -Protocol TCP -LocalPort 80 -Action Allow -ErrorAction SilentlyContinue | Out-Null } catch {}
 
 $ip = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254*' -and $_.PrefixOrigin -ne 'WellKnown' } | Select-Object -First 1).IPAddress
