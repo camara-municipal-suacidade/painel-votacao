@@ -1,0 +1,82 @@
+PLENÁRIO DIGITAL - COMO INSTALAR NO SERVIDOR DA CÂMARA
+======================================================
+
+O que você precisa
+------------------
+- Um computador que vai ficar ligado durante as sessões (o "servidor").
+- Esse computador ligado ao mesmo roteador/Wi-Fi dos tablets e do telão.
+- Internet só na hora de instalar (depois funciona sem internet na rede local).
+- Copie esta pasta inteira (descompactada) para o servidor, por exemplo em C:\plenario
+  ou /opt/plenario.
+
+
+SE O SERVIDOR FOR WINDOWS 10 OU 11
+----------------------------------
+1. Baixe e instale o Docker Desktop:
+   https://www.docker.com/products/docker-desktop/
+   Reinicie o computador quando ele pedir.
+2. Abra o Docker Desktop e espere aparecer "Engine running" (verde).
+   Em Configurações (Settings) > General, marque "Start Docker Desktop when you sign in".
+3. Na pasta do sistema, clique duas vezes em INSTALAR-WINDOWS.bat.
+   Clique em "Sim" quando o Windows pedir permissão.
+4. Espere terminar (a primeira vez leva de 5 a 15 minutos).
+5. A tela final mostra:
+   - o endereço para os tablets e o telão (ex.: http://192.168.0.10)
+   - a senha do administrador. ANOTE.
+
+
+SE O SERVIDOR FOR LINUX (UBUNTU)
+--------------------------------
+1. Abra o Terminal na pasta do sistema.
+2. Rode:   sudo bash instalacao/instalar-linux.sh
+3. A tela final mostra o endereço e a senha do administrador. ANOTE.
+
+
+PRIMEIRO ACESSO
+---------------
+1. No navegador do servidor ou de qualquer aparelho da rede, abra o endereço mostrado.
+2. Entre com login "admin" e a senha anotada. O sistema pede para criar uma senha nova.
+3. Em Administração:
+   - ajuste o nome da Câmara;
+   - cadastre cada vereador com nome, partido, foto, login e senha inicial;
+   - clique em "Tornar presidente" no vereador que preside a Câmara.
+4. Entregue a cada vereador seu login e senha inicial. No primeiro acesso ele cria a senha dele.
+
+
+NO DIA DA SESSÃO
+----------------
+- Telão: abra  http://ENDEREÇO/painel  e clique em "Tela cheia".
+- Tablets: cada vereador abre  http://ENDEREÇO  , entra com seu login e toca em "Registrar presença".
+- Presidente: entra com o login dele, abre a sessão, monta a pauta e abre/encerra as votações.
+- Dica: no tablet, use "Adicionar à tela inicial" no navegador para virar um atalho.
+
+
+CÓPIA DE SEGURANÇA (FAÇA DEPOIS DE CADA SESSÃO)
+-----------------------------------------------
+- Windows: clique duas vezes em BACKUP-WINDOWS.bat
+- Linux:   sudo bash instalacao/backup-linux.sh
+Os arquivos ficam na pasta "backups". Copie para um pen drive ou nuvem.
+
+
+ATUALIZAR PARA UMA NOVA VERSÃO
+------------------------------
+1. Faça um backup.
+2. Copie os arquivos da nova versão por cima da pasta atual
+   (NÃO apague o arquivo .env, ele guarda as senhas do sistema).
+3. Rode o instalador de novo. Os dados são mantidos.
+
+
+DEMONSTRAÇÃO (OPCIONAL, SÓ PARA TESTE)
+--------------------------------------
+Para preencher com 9 vereadores fictícios (logins ver1 a ver9, senha demo12345):
+   docker compose exec app node src/seed.js --demo
+Funciona só com o sistema vazio. Não use em produção.
+
+
+PROBLEMAS COMUNS
+----------------
+- Tablet não abre o endereço: confira se está no mesmo Wi-Fi do servidor e se o
+  firewall do servidor libera a porta 80.
+- Telão mostra "Sem conexão com o servidor": o servidor desligou ou caiu a rede;
+  ele reconecta sozinho quando voltar.
+- Esqueceu a senha de um vereador: em Administração > Usuários, clique em "Nova senha".

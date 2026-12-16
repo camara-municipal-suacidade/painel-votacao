@@ -16,7 +16,11 @@ Sistema web de gestão de plenário e votação eletrônica para câmaras munici
 - Votação secreta: o telão mostra só "Votou" e os relatórios não revelam votos nominais.
 - Limite de tentativas de login (5 erros bloqueiam por 5 minutos).
 
-## Instalação com Docker (VPS ou computador da câmara)
+## Instalação
+
+Passo a passo simples (Windows e Linux): veja **COMO-INSTALAR.txt**. Windows: clique duas vezes em `INSTALAR-WINDOWS.bat`. Linux: `sudo bash instalacao/instalar-linux.sh`.
+
+## Instalação manual com Docker (VPS ou computador da câmara)
 
 Requisitos: Docker e Docker Compose.
 
