@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Votar · Plenário digital</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10h26z" fill="#ff6b4a"/><rect x="5" y="12" width="3" height="12" fill="#fff"/><rect x="11" y="12" width="3" height="12" fill="#fff"/><rect x="18" y="12" width="3" height="12" fill="#fff"/><rect x="24" y="12" width="3" height="12" fill="#fff"/><rect x="3" y="25" width="26" height="4" rx="1" fill="#fff"/></svg> Plenário digital</a>
+  <nav>
+    <a href="/painel" target="_blank" rel="noopener">Telão</a>
+    <a href="/mesa" data-papel="mesa admin" >Presidência</a>
+    <a href="/vereador" data-papel="vereador mesa" class="on">Votar</a>
+    <a href="/relatorios" >Relatórios</a>
+    <a href="/admin" data-papel="admin" >Administração</a>
+  </nav>
+  <div class="quem" id="quem"></div>
+</header>
+<main>
+  <div class="urna panel">
+    <div class="who" id="vCard"></div>
+    <button id="vPres" style="width:100%">Registrar presença</button>
+    <div class="msg" id="vMat" style="margin-top:14px"></div>
+    <div class="vbtn" id="vBtns">
+      <button class="s" data-v="sim">SIM</button>
+      <button class="n" data-v="nao">NÃO</button>
+      <button class="a" data-v="abs">ABSTENÇÃO</button>
+    </div>
+    <div class="msg" id="vMsg" hidden style="margin-top:14px"></div>
+  </div>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/comum.js"></script>
+<script src="/js/vereador.js"></script>
+</body>
+</html>

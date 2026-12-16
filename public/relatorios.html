@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatórios · Plenário digital</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10h26z" fill="#ff6b4a"/><rect x="5" y="12" width="3" height="12" fill="#fff"/><rect x="11" y="12" width="3" height="12" fill="#fff"/><rect x="18" y="12" width="3" height="12" fill="#fff"/><rect x="24" y="12" width="3" height="12" fill="#fff"/><rect x="3" y="25" width="26" height="4" rx="1" fill="#fff"/></svg> Plenário digital</a>
+  <nav>
+    <a href="/painel" target="_blank" rel="noopener">Telão</a>
+    <a href="/mesa" data-papel="mesa admin" >Presidência</a>
+    <a href="/vereador" data-papel="vereador mesa" >Votar</a>
+    <a href="/relatorios" class="on">Relatórios</a>
+    <a href="/admin" data-papel="admin" >Administração</a>
+  </nav>
+  <div class="quem" id="quem"></div>
+</header>
+<main>
+  <div class="row" style="margin-bottom:16px"><label class="f" style="flex:1 1 260px">Sessão<select id="rSessao"><option value="">Todas as sessões</option></select></label><a class="btn" id="rCsv" href="/api/relatorios/votacoes.csv">Baixar planilha (CSV)</a></div>
+  <div class="kpi" id="rKpi"></div>
+  <div class="panel">
+    <h2>Votações</h2>
+    <div class="scroll"><table><thead><tr><th>Data</th><th>Matéria</th><th>Sim</th><th>Não</th><th>Abst.</th><th>Resultado</th><th>Votos nominais</th></tr></thead><tbody id="rBody"></tbody></table></div>
+    <p class="mute" id="rVazio" hidden>Nenhuma votação encerrada ainda.</p>
+  </div>
+</main>
+<script src="/js/comum.js"></script>
+<script src="/js/relatorios.js"></script>
+</body>
+</html>

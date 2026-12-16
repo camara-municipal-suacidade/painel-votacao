@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telão · Plenário digital</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body class="tela">
+<div class="tv">
+  <div class="tvh">
+    <div><h1 id="tvTitle">Plenário</h1><div class="sub" id="tvSub"></div></div>
+    <span class="live off" id="live"><i></i><span>AO VIVO</span></span>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+  <div class="tvb">
+    <div>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <strong id="tvCount">Vereadores</strong>
+        <button id="fs" style="background:#ffffff1a;color:#fff;border-color:#ffffff33">Tela cheia</button>
+      </div>
+      <div class="grid" id="tvGrid"></div>
+    </div>
+    <div class="side">
+      <div class="box mat"><h3>Matéria em votação</h3><b id="tvMat">Nenhuma matéria em votação</b><p id="tvEmenta"></p><p id="tvQuorum" style="color:#9fc0c5;font-size:15px"></p></div>
+      <div class="status" id="tvStatus">Aguardando</div>
+      <div class="box">
+        <div class="bars" id="tvBars"></div>
+        <div class="quo"><span id="tvVotaram"></span><span id="tvMin"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/comum.js"></script>
+<script src="/js/painel.js"></script>
+</body>
+</html>

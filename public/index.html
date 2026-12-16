@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Plenário digital</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10h26z" fill="#ff6b4a"/><rect x="5" y="12" width="3" height="12" fill="#fff"/><rect x="11" y="12" width="3" height="12" fill="#fff"/><rect x="18" y="12" width="3" height="12" fill="#fff"/><rect x="24" y="12" width="3" height="12" fill="#fff"/><rect x="3" y="25" width="26" height="4" rx="1" fill="#fff"/></svg> Plenário digital</a><nav><a href="/painel">Telão ao vivo</a></nav></header>
+<main>
+  <div class="login panel">
+    <h1>Entrar</h1>
+    <p class="mute" id="camara">Gestão de plenário e votação eletrônica</p>
+    <form class="f" id="fLogin">
+      <label>Login<input id="login" autocomplete="username" autocapitalize="none" required></label>
+      <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+      <button class="pri">Entrar</button>
+      <div class="msg err" id="erro" hidden></div>
+    </form>
+  </div>
+</main>
+<script src="/js/comum.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>

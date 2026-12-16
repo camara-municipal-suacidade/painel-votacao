@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administração · Plenário digital</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10h26z" fill="#ff6b4a"/><rect x="5" y="12" width="3" height="12" fill="#fff"/><rect x="11" y="12" width="3" height="12" fill="#fff"/><rect x="18" y="12" width="3" height="12" fill="#fff"/><rect x="24" y="12" width="3" height="12" fill="#fff"/><rect x="3" y="25" width="26" height="4" rx="1" fill="#fff"/></svg> Plenário digital</a>
+  <nav>
+    <a href="/painel" target="_blank" rel="noopener">Telão</a>
+    <a href="/mesa" data-papel="mesa admin" >Presidência</a>
+    <a href="/vereador" data-papel="vereador mesa" >Votar</a>
+    <a href="/relatorios" >Relatórios</a>
+    <a href="/admin" data-papel="admin" class="on">Administração</a>
+  </nav>
+  <div class="quem" id="quem"></div>
+</header>
+<main>
+  <div class="two">
+    <div class="panel">
+      <h2>Vereadores</h2>
+      <ul class="prl" id="aVer" style="grid-template-columns:1fr"></ul>
+      <h2 style="margin-top:20px">Cadastrar vereador</h2>
+      <form class="f" id="fVer">
+        <div class="two"><label>Nome parlamentar<input id="vNome" required></label><label>Partido<input id="vPart" required placeholder="Sigla"></label></div>
+        <div class="two"><label>Login<input id="vLogin" required autocapitalize="none"></label><label>Senha inicial<input id="vSenha" type="password" required minlength="8"></label></div>
+        <label>Foto (opcional)<input id="vFoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button class="dark">Cadastrar</button>
+      </form>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <h2>Câmara</h2>
+        <form class="f" id="fCfg"><label>Nome exibido no telão<input id="cCamara" required></label><button>Salvar</button></form>
+      </div>
+      <div class="panel">
+        <h2>Usuários da mesa e administração</h2>
+        <ul class="prl" id="aUsu" style="grid-template-columns:1fr"></ul>
+        <form class="f" id="fUsu" style="margin-top:14px">
+          <div class="two"><label>Nome<input id="uNome" required></label><label>Login<input id="uLogin" required autocapitalize="none"></label></div>
+          <div class="two"><label>Perfil<select id="uPapel"><option value="mesa">Mesa (conduz sessões)</option><option value="admin">Administrador</option></select></label><label>Senha inicial<input id="uSenha" type="password" required minlength="8"></label></div>
+          <button class="dark">Criar usuário</button>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Auditoria</h2><button id="btVerif">Verificar integridade</button></div>
+        <div class="msg" id="audMsg" hidden></div>
+        <div class="scroll" style="max-height:420px;overflow-y:auto"><table><thead><tr><th>Quando</th><th>Usuário</th><th>Ação</th><th>Detalhes</th></tr></thead><tbody id="aAud"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="/js/comum.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
