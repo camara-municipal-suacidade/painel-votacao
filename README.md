@@ -6,7 +6,7 @@ Sistema web de gestão de plenário e votação eletrônica para câmaras munici
 - **Presidência** (`/mesa`): abre e encerra sessões, monta a pauta, controla presença, abre, encerra e anula votações (maioria simples, absoluta ou dois terços, nominal ou secreta).
 - **Votar** (`/vereador`): tela para o tablet de cada vereador, com login próprio. Registra presença e voto (SIM, NÃO, ABSTENÇÃO). O presidente vota só para desempatar.
 - **Relatórios** (`/relatorios`): resultado de cada votação com os votos nominais, filtro por sessão e exportação em CSV.
-- **Administração** (`/admin`): cadastro de vereadores (com foto e login), usuários da mesa, nome da câmara e trilha de auditoria.
+- **Administração** (`/admin`): cadastro de vereadores (com foto e login), usuários da mesa, nome, brasão e cores da câmara, e trilha de auditoria. Só o administrador muda brasão e cores.
 
 ## Segurança e auditoria
 

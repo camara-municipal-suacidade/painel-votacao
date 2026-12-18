@@ -39,6 +39,6 @@
     if (t && E && E.votacao) t.textContent = fmtT(Date.now() + desvio - new Date(E.votacao.aberta_em));
   }
   setInterval(tick, 1000);
-  aoVivo(e => { E = e; desvio = new Date(e.agora) - Date.now(); render(); });
+  aoVivo(e => { E = e; desvio = new Date(e.agora) - Date.now(); aplicarIdentidade(e); render(); });
   $('fs').onclick = () => { try { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); } catch {} };
 }

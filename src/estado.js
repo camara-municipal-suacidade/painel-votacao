@@ -54,7 +54,10 @@ async function estado(c = pool) {
     }
   }
   return {
-    camara: cfg.camara || 'Câmara Municipal', sessao, vereadores, materias, votacao,
+    camara: cfg.camara || 'Câmara Municipal',
+    tema_v: require('crypto').createHash('md5').update([cfg.cor_principal, cfg.cor_destaque, cfg.brasao].join('|')).digest('hex').slice(0, 8),
+    brasao: cfg.brasao ? '/api/brasao?v=' + require('crypto').createHash('md5').update(cfg.brasao).digest('hex').slice(0, 8) : null,
+    sessao, vereadores, materias, votacao,
     total, presentes, quorum_minimo: Math.floor(total / 2) + 1, agora: new Date().toISOString(),
   };
 }

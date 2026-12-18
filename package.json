@@ -1,6 +1,6 @@
 {
   "name": "plenario-digital",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Sistema de gestão de plenário e votação eletrônica para câmaras municipais",
   "main": "src/server.js",

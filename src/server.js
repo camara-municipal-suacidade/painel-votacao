@@ -15,7 +15,7 @@ const io = new Server(server);
 
 app.set('trust proxy', process.env.TRUST_PROXY === 'true');
 app.use(helmet({
-  contentSecurityPolicy: { directives: { 'img-src': ["'self'", 'data:'], 'script-src': ["'self'"], 'upgrade-insecure-requests': null } },
+  contentSecurityPolicy: { directives: { 'img-src': ["'self'", 'data:', 'blob:'], 'script-src': ["'self'"], 'upgrade-insecure-requests': null } },
 }));
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
@@ -341,6 +341,63 @@ app.post('/api/usuarios/:id/ativo', ADMIN, h(async (req, res) => {
     await auditar(c, { usuario_id: req.user.id, acao: 'usuario_ativo', detalhes: { id: Number(req.params.id), ativo: req.body.ativo === true }, ip: ip(req) });
   });
   res.json({ ok: true });
+}));
+
+// ---------- identidade visual (brasão e cores) ----------
+const COR_PADRAO = { cor_principal: '#0f3a42', cor_destaque: '#ff6b4a' };
+const corValida = (v, nome) => {
+  if (typeof v !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(v)) throw erro(400, `Cor inválida em ${nome}.`);
+  return v.toLowerCase();
+};
+async function lerConfig(chaves) {
+  const { rows } = await pool.query('SELECT chave, valor FROM config WHERE chave = ANY($1)', [chaves]);
+  return Object.fromEntries(rows.map(r => [r.chave, r.valor]));
+}
+// Texto escuro ou claro conforme a cor de fundo.
+const tinta = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.35 ? '#0b1d21' : '#ffffff';
+};
+
+app.get('/api/tema.css', h(async (_req, res) => {
+  const c = { ...COR_PADRAO, ...(await lerConfig(['cor_principal', 'cor_destaque'])) };
+  res.set('Content-Type', 'text/css; charset=utf-8').set('Cache-Control', 'no-cache')
+    .send(`:root{--pet:${c.cor_principal};--acc:${c.cor_destaque};--pet-ink:${tinta(c.cor_principal)};--acc-ink:${tinta(c.cor_destaque)}}\n`);
+}));
+
+app.get('/api/brasao', h(async (_req, res) => {
+  const { brasao } = await lerConfig(['brasao']);
+  const m = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(brasao || '');
+  if (!m) return res.status(404).end();
+  res.set('Content-Type', m[1]).set('Cache-Control', 'public, max-age=86400').send(Buffer.from(m[2], 'base64'));
+}));
+
+app.get('/api/identidade', h(async (_req, res) => {
+  const c = await lerConfig(['camara', 'cor_principal', 'cor_destaque', 'brasao']);
+  res.json({
+    camara: c.camara || 'Câmara Municipal',
+    cor_principal: c.cor_principal || COR_PADRAO.cor_principal,
+    cor_destaque: c.cor_destaque || COR_PADRAO.cor_destaque,
+    brasao: c.brasao ? '/api/brasao?v=' + require('crypto').createHash('md5').update(c.brasao).digest('hex').slice(0, 8) : null,
+  });
+}));
+
+app.put('/api/identidade', ADMIN, h(async (req, res) => {
+  const b = req.body, mud = {};
+  if (b.padrao === true) Object.assign(mud, COR_PADRAO);
+  if (b.cor_principal != null) mud.cor_principal = corValida(b.cor_principal, 'cor principal');
+  if (b.cor_destaque != null) mud.cor_destaque = corValida(b.cor_destaque, 'cor de destaque');
+  if (b.brasao !== undefined) mud.brasao = b.brasao === null ? null : fotoValida(b.brasao);
+  if (!Object.keys(mud).length) throw erro(400, 'Nada para alterar.');
+  await tx(async c => {
+    for (const [k, v] of Object.entries(mud)) {
+      if (v === null) await c.query('DELETE FROM config WHERE chave=$1', [k]);
+      else await c.query('INSERT INTO config VALUES ($1,$2) ON CONFLICT (chave) DO UPDATE SET valor=$2', [k, v]);
+    }
+    const det = { ...mud }; if ('brasao' in det) det.brasao = det.brasao ? 'novo brasão enviado' : 'brasão removido';
+    await auditar(c, { usuario_id: req.user.id, acao: 'identidade_alterada', detalhes: det, ip: ip(req) });
+  });
+  difundir(); res.json({ ok: true });
 }));
 
 app.put('/api/config', ADMIN, h(async (req, res) => {

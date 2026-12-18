@@ -113,3 +113,23 @@ test('fluxo completo de uma votação', async () => {
 
   sock.close();
 });
+
+test('somente administrador muda brasão e cores', async () => {
+  const adm = cliente(), pres = cliente();
+  await adm('/api/login', { login: 'admin', senha: 'admin-teste-123' });
+  await pres('/api/login', { login: 'ver1', senha: 'senha-demo-1' });
+  const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  assert.equal((await pres('/api/identidade', { cor_principal: '#112233' }, 'PUT')).status, 403);
+  assert.equal((await adm('/api/identidade', { cor_principal: 'vermelho' }, 'PUT')).status, 400);
+  assert.equal((await adm('/api/identidade', { cor_principal: '#F0F0F0', cor_destaque: '#8a1538', brasao: png }, 'PUT')).status, 200);
+  const css = await (await fetch(base + '/api/tema.css')).text();
+  assert.match(css, /--pet:#f0f0f0/);
+  assert.match(css, /--pet-ink:#0b1d21/, 'cor clara usa texto escuro');
+  const id = (await adm('/api/identidade')).body;
+  assert.ok(id.brasao);
+  const img = await fetch(base + id.brasao);
+  assert.equal(img.headers.get('content-type'), 'image/png');
+  assert.equal((await adm('/api/identidade', { padrao: true, brasao: null }, 'PUT')).status, 200);
+  assert.equal((await adm('/api/identidade')).body.brasao, null);
+  assert.match(await (await fetch(base + '/api/tema.css')).text(), /--pet:#0f3a42/);
+});

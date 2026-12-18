@@ -39,7 +39,8 @@ PRIMEIRO ACESSO
 1. No navegador do servidor ou de qualquer aparelho da rede, abra o endereço mostrado.
 2. Entre com login "admin" e a senha anotada. O sistema pede para criar uma senha nova.
 3. Em Administração:
-   - ajuste o nome da Câmara;
+   - em "Identidade da câmara", ajuste o nome, envie o brasão (ou outra imagem)
+     e escolha as cores. Só o administrador vê essa parte;
    - cadastre cada vereador com nome, partido, foto, login e senha inicial;
    - clique em "Tornar presidente" no vereador que preside a Câmara.
 4. Entregue a cada vereador seu login e senha inicial. No primeiro acesso ele cria a senha dele.

@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Administração · Plenário digital</title>
 <link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/api/tema.css" id="tema">
 <link rel="icon" href="/favicon.svg">
 <link rel="icon" href="/favicon.svg">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10h26z" fill="#ff6b4a"/><rect x="5" y="12" width="3" height="12" fill="#fff"/><rect x="11" y="12" width="3" height="12" fill="#fff"/><rect x="18" y="12" width="3" height="12" fill="#fff"/><rect x="24" y="12" width="3" height="12" fill="#fff"/><rect x="3" y="25" width="26" height="4" rx="1" fill="#fff"/></svg> Plenário digital</a>
+  <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 3 10h26z" style="fill:var(--acc)"/><rect x="5" y="12" width="3" height="12" fill="currentColor"/><rect x="11" y="12" width="3" height="12" fill="currentColor"/><rect x="18" y="12" width="3" height="12" fill="currentColor"/><rect x="24" y="12" width="3" height="12" fill="currentColor"/><rect x="3" y="25" width="26" height="4" rx="1" fill="currentColor"/></svg> <span class="brand-nome">Plenário digital</span></a>
   <nav>
     <a href="/painel" target="_blank" rel="noopener">Telão</a>
     <a href="/mesa" data-papel="mesa admin" >Presidência</a>
@@ -35,8 +36,22 @@
     </div>
     <div class="stack">
       <div class="panel">
-        <h2>Câmara</h2>
-        <form class="f" id="fCfg"><label>Nome exibido no telão<input id="cCamara" required></label><button>Salvar</button></form>
+        <h2>Identidade da câmara</h2>
+        <form class="f" id="fCfg"><label>Nome exibido no telão e no cabeçalho<input id="cCamara" required></label><button>Salvar nome</button></form>
+        <h3 style="margin:20px 0 8px;font-size:16px">Brasão ou imagem da câmara</h3>
+        <div class="row">
+          <label class="btn" for="iBrasao" style="cursor:pointer">Escolher imagem</label>
+          <input id="iBrasao" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <button id="btTiraBrasao">Remover imagem</button>
+        </div>
+        <small>PNG com fundo transparente fica melhor. JPG e WebP também funcionam.</small>
+        <h3 style="margin:20px 0 8px;font-size:16px">Cores</h3>
+        <div class="cores">
+          <label class="f">Cor principal (cabeçalho e telão)<input type="color" id="iCor1"></label>
+          <label class="f">Cor de destaque (botões e avisos)<input type="color" id="iCor2"></label>
+        </div>
+        <div class="prev" id="prev" style="margin-top:12px"><img id="prevImg" alt="" hidden><b id="prevNome"></b><span class="tag" id="prevTag">AO VIVO</span></div>
+        <div class="row" style="margin-top:12px"><button class="dark" id="btCores">Salvar cores</button><button id="btPadrao">Voltar às cores originais</button></div>
       </div>
       <div class="panel">
         <h2>Usuários da mesa e administração</h2>

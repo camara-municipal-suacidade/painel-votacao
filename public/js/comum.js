@@ -82,3 +82,17 @@ function aoVivo(fn) {
   s.on('disconnect', () => marca(false));
   return s;
 }
+
+// Aplica o brasão e o nome da câmara no cabeçalho de todas as páginas.
+function aplicarIdentidade(id) {
+  const brand = document.querySelector('.brand');
+  if (brand) {
+    const nome = brand.querySelector('.brand-nome'); if (nome) nome.textContent = id.camara;
+    const svg = brand.querySelector('svg'); let img = brand.querySelector('img');
+    if (id.brasao) { if (!img) { img = document.createElement('img'); img.alt = ''; brand.prepend(img); } img.src = id.brasao; if (svg) svg.hidden = true; }
+    else { if (img) img.remove(); if (svg) svg.hidden = false; }
+  }
+  document.querySelectorAll('img.brasao').forEach(i => { i.hidden = !id.brasao; if (id.brasao) i.src = id.brasao; });
+  const tema = $('tema'); if (tema && id.tema_v && tema.dataset.v !== id.tema_v) { tema.dataset.v = id.tema_v; tema.href = '/api/tema.css?v=' + id.tema_v; }
+}
+api('/api/identidade').then(aplicarIdentidade).catch(() => {});

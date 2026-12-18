@@ -48,5 +48,5 @@
   };
   $('mPres').onclick = ev => { const b = ev.target.closest('button[data-pres]'); if (b) acao(() => api('/api/presencas', { body: { vereador_id: Number(b.dataset.pres), presente: b.dataset.val === 'true' } })); };
 
-  exigirLogin('mesa', 'admin').then(() => aoVivo(e => { E = e; render(); }));
+  exigirLogin('mesa', 'admin').then(() => aoVivo(e => { E = e; aplicarIdentidade(e); render(); }));
 }

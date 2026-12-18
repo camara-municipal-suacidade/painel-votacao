@@ -1,17 +1,29 @@
 {
   const acao = async (fn, ok) => { try { await fn(); if (ok) toast(ok, 'ok'); await carregar(); } catch (e) { toast(e.message); } };
   const PAPEL = { admin: 'Administrador', mesa: 'Mesa', vereador: 'Vereador' };
-  let fotoNova = null;
+  let ID = null;
+  function previa() {
+    $('prev').style.background = $('iCor1').value;
+    $('prev').style.color = '#fff';
+    $('prevTag').style.background = $('iCor2').value; $('prevTag').style.color = '#fff';
+    $('prevNome').textContent = $('cCamara').value;
+    $('prevImg').hidden = !(ID && ID.brasao); if (ID && ID.brasao) $('prevImg').src = ID.brasao;
+  }
+  $('iCor1').oninput = $('iCor2').oninput = previa;
+  $('iBrasao').onchange = () => { const f = $('iBrasao').files[0]; if (f) acao(async () => { await api('/api/identidade', { method: 'PUT', body: { brasao: await lerFoto(f, true) } }); $('iBrasao').value = ''; }, 'Imagem da câmara atualizada.'); };
+  $('btTiraBrasao').onclick = async () => { if (await confirmar('Remover a imagem da câmara?', { ok: 'Remover' })) acao(() => api('/api/identidade', { method: 'PUT', body: { brasao: null } }), 'Imagem removida.'); };
+  $('btCores').onclick = () => acao(() => api('/api/identidade', { method: 'PUT', body: { cor_principal: $('iCor1').value, cor_destaque: $('iCor2').value } }), 'Cores salvas. Telão e tablets atualizam sozinhos.');
+  $('btPadrao').onclick = () => acao(() => api('/api/identidade', { method: 'PUT', body: { padrao: true } }), 'Cores originais restauradas.');
 
   // Reduz a foto para 400px antes de enviar.
-  function lerFoto(file) {
+  function lerFoto(file, png = false) {
     return new Promise((res, rej) => {
       const img = new Image(), url = URL.createObjectURL(file);
       img.onload = () => {
-        const k = Math.min(1, 400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        const k = Math.min(1, (png ? 600 : 400) / Math.max(img.width, img.height)), c = document.createElement('canvas');
         c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
         c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-        res(c.toDataURL('image/jpeg', 0.85));
+        res(png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.85));
       };
       img.onerror = () => rej(new Error('Não foi possível ler a imagem.'));
       img.src = url;
@@ -21,6 +33,9 @@
   async function carregar() {
     const [ver, usu, est] = await Promise.all([api('/api/vereadores'), api('/api/usuarios'), api('/api/estado')]);
     if (document.activeElement !== $('cCamara')) $('cCamara').value = est.camara;
+    const id = await api('/api/identidade');
+    $('iCor1').value = id.cor_principal; $('iCor2').value = id.cor_destaque; ID = id; previa();
+    aplicarIdentidade({ ...id, tema_v: est.tema_v });
     $('aVer').innerHTML = ver.map(v => `<li style="${v.ativo ? '' : 'opacity:.5'}">${avatar({ ...v, foto: v.tem_foto ? `/api/vereadores/${v.id}/foto?t=${Date.now()}` : null })}
       <span class="nm">${esc(v.nome)}<br><small>${esc(v.partido)} · login ${esc(v.login || '—')}${v.presidente ? ' · Presidente' : ''}${v.ativo ? '' : ' · inativo'}</small></span>
       ${v.ativo && !v.presidente ? `<button class="sw" data-pres="${v.id}">Tornar presidente</button>` : ''}

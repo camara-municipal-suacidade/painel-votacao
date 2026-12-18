@@ -35,5 +35,5 @@
     catch (e) { toast(e.message); }
     finally { enviando = false; render(); }
   };
-  exigirLogin('vereador', 'mesa').then(u => { U = u; aoVivo(e => { E = e; render(); }); });
+  exigirLogin('vereador', 'mesa').then(u => { U = u; aoVivo(e => { E = e; aplicarIdentidade(e); render(); }); });
 }
